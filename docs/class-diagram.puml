@@ -1,13 +1,14 @@
-@startuml name carFleet
+@startuml carFleet
 
 ' --- Paramètres
 skinparam classAttributeIconSize 0
 
-title Project - Shopping - Minimal Solution
+title carFleet
+
 ' --- Classes
 
 package carFleet {
-    class Main {}
+    class ProgrammePrincipal {}
 
     class Entreprise {
         - conducteurs:Conducteur[]
@@ -17,22 +18,26 @@ package carFleet {
         - chercherVehiculeParChassis(numeroChassis:string):Vehicule
     }
 
+    class Personne {
+        + email:string {id, readOnly}
+    }
+
     class Conducteur {
-        - email:string
         + prendreVehicule(vehicule:Vehicule):void
     }
 
     class Vehicule {
-        - numeroChassis:string
+        + numeroChassis:string {id, readOnly}
     }
 }
 
 ' --- Relations
 
-Main ..> Entreprise : <<use>>
-Entreprise "0..1" o-- "0..*" Conducteur
-Entreprise "0..1" o-- "0..*" Vehicule
-Conducteur "0..1" -- "0..*" Vehicule : conduit
+ProgrammePrincipal ..> Entreprise : <<use>>
+Entreprise o-- "0..*" Conducteur
+Entreprise o-- "0..*" Vehicule
+Conducteur --|> Personne
+Conducteur "0..1" -- "0..*" Vehicule : attribution
 
 
 @enduml
