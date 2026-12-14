@@ -26,7 +26,7 @@ class Entreprise
       end
     end
 
-    raise StandardError, "Conducteur introuvable"
+    raise StandardError, "Conducteur NOt Found"
   end
 
   def chercherVehiculeParChassis(numeroChassis)
@@ -37,7 +37,7 @@ class Entreprise
       end
     end
 
-    raise StandardError, "Vehicule introuvable"
+    raise StandardError, "Vehicule NOT FOUND"
   end
 
 end
