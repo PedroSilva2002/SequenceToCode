@@ -8,7 +8,7 @@ title carFleet
 ' --- Classes
 
 package carFleet {
-    class ProgrammePrincipal {}
+    class Main {}
 
     class Entreprise {
         - conducteurs:Conducteur[]
@@ -33,7 +33,7 @@ package carFleet {
 
 ' --- Relations
 
-ProgrammePrincipal ..> Entreprise : <<use>>
+Main ..> Entreprise : <<use>>
 Entreprise o-- "0..*" Conducteur
 Entreprise o-- "0..*" Vehicule
 Conducteur --|> Personne
